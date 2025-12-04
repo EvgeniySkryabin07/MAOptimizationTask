@@ -8,7 +8,8 @@ bool isPrimeBase(int n)
 {
     if (n < 2) return false;
     if (n == 2) return true;
-    for (int i = 3; i < n; i++)
+    if (n % 2 == 0) return false; //добавил условие и поменял цикл
+    for (int i = 3; i <= sqrt(n); i+=2)
         if (n % i == 0) return false;
     return true;
 }
